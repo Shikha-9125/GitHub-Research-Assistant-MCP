@@ -1,0 +1,129 @@
+<svg width="1200" height="720" viewBox="0 0 1200 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="720" fill="#ffffff"/>
+  <text x="600" y="44" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#111827">GitHub AI Assistant using MCP - End to End Flow</text>
+
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#111827"/>
+    </marker>
+    <style>
+      .box { fill: #f8fbff; stroke-width: 1.5; rx: 10; }
+      .title { font-family: Arial, sans-serif; font-size: 16px; font-weight: 700; fill: #111827; }
+      .body { font-family: Arial, sans-serif; font-size: 12px; fill: #111827; }
+      .small { font-family: Arial, sans-serif; font-size: 11px; fill: #374151; }
+      .arrow { stroke: #111827; stroke-width: 1.6; marker-end: url(#arrow); }
+      .mcp { stroke: #7c3aed; stroke-width: 1.5; stroke-dasharray: 6 5; fill: none; rx: 12; }
+    </style>
+  </defs>
+
+  <rect x="32" y="92" width="140" height="120" class="box" stroke="#2563eb"/>
+  <text x="102" y="122" text-anchor="middle" class="title">User</text>
+  <text x="52" y="152" class="body">Asks:</text>
+  <rect x="52" y="164" width="100" height="34" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="102" y="185" text-anchor="middle" class="small">GitHub question</text>
+
+  <rect x="245" y="92" width="160" height="150" class="box" stroke="#2563eb"/>
+  <text x="325" y="122" text-anchor="middle" class="title">React Frontend</text>
+  <text x="270" y="160" class="body">- Input question</text>
+  <text x="270" y="184" class="body">- Calls backend</text>
+  <text x="270" y="208" class="body">- Displays answer</text>
+
+  <rect x="510" y="92" width="170" height="150" class="box" stroke="#16a34a" fill="#f7fff7"/>
+  <text x="595" y="122" text-anchor="middle" class="title">Express Backend</text>
+  <text x="535" y="160" class="body">- Receives question</text>
+  <text x="535" y="184" class="body">- Sends tools to LLM</text>
+  <text x="535" y="208" class="body">- Executes MCP call</text>
+
+  <rect x="815" y="92" width="170" height="150" class="box" stroke="#7c3aed" fill="#fbf8ff"/>
+  <text x="900" y="122" text-anchor="middle" class="title">LLM</text>
+  <text x="900" y="142" text-anchor="middle" class="small">Gemini / GPT</text>
+  <text x="840" y="174" class="body">- Understands question</text>
+  <text x="840" y="198" class="body">- Chooses tool</text>
+  <text x="840" y="222" class="body">- Returns arguments</text>
+
+  <rect x="1015" y="92" width="150" height="150" rx="10" fill="#111827"/>
+  <text x="1090" y="124" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Tool Call JSON</text>
+  <text x="1030" y="158" font-family="Consolas, monospace" font-size="11" fill="#fde68a">{</text>
+  <text x="1042" y="178" font-family="Consolas, monospace" font-size="11" fill="#fde68a">"tool": "searchRepositories",</text>
+  <text x="1042" y="198" font-family="Consolas, monospace" font-size="11" fill="#fde68a">"arguments": {</text>
+  <text x="1054" y="218" font-family="Consolas, monospace" font-size="11" fill="#fde68a">"query": "React MCP"</text>
+  <text x="1042" y="238" font-family="Consolas, monospace" font-size="11" fill="#fde68a">}</text>
+
+  <rect x="205" y="300" width="930" height="250" class="mcp"/>
+  <text x="670" y="326" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#4f46e5">MCP Layer - Your GitHub MCP Server</text>
+
+  <rect x="245" y="360" width="160" height="140" class="box" stroke="#2563eb"/>
+  <text x="325" y="390" text-anchor="middle" class="title">MCP Client</text>
+  <text x="270" y="428" class="body">- Receives tool call</text>
+  <text x="270" y="452" class="body">- Sends MCP request</text>
+  <text x="270" y="476" class="body">- Receives result</text>
+
+  <rect x="510" y="360" width="170" height="140" class="box" stroke="#2563eb"/>
+  <text x="595" y="390" text-anchor="middle" class="title">MCP Server</text>
+  <text x="535" y="428" class="body">- Exposes GitHub tools</text>
+  <text x="535" y="452" class="body">- Executes tool</text>
+  <text x="535" y="476" class="body">- Returns result</text>
+
+  <rect x="760" y="360" width="180" height="140" class="box" stroke="#f59e0b" fill="#fffbeb"/>
+  <text x="850" y="390" text-anchor="middle" class="title">GitHub REST API</text>
+  <text x="785" y="426" class="body">- /search/repositories</text>
+  <text x="785" y="450" class="body">- /repos/{owner}/{repo}</text>
+  <text x="785" y="474" class="body">- /issues, /readme</text>
+
+  <rect x="995" y="360" width="140" height="140" class="box" stroke="#64748b" fill="#f8fafc"/>
+  <text x="1065" y="390" text-anchor="middle" class="title">GitHub</text>
+  <text x="1020" y="428" class="body">- Repositories</text>
+  <text x="1020" y="452" class="body">- Issues</text>
+  <text x="1020" y="476" class="body">- README</text>
+
+  <rect x="470" y="585" width="240" height="76" class="box" stroke="#7c3aed" fill="#fbf8ff"/>
+  <text x="590" y="616" text-anchor="middle" class="title">LLM Generates Answer</text>
+  <text x="590" y="640" text-anchor="middle" class="body">Natural language + links</text>
+
+  <path class="arrow" d="M172 152 H245"/>
+  <text x="208" y="136" text-anchor="middle" class="small">Ask</text>
+
+  <path class="arrow" d="M405 170 H510"/>
+  <text x="458" y="154" text-anchor="middle" class="small">POST /ask</text>
+
+  <path class="arrow" d="M680 150 H815"/>
+  <text x="748" y="134" text-anchor="middle" class="small">Question + tools</text>
+
+  <path class="arrow" d="M985 166 H1015"/>
+  <path class="arrow" d="M815 206 H680"/>
+  <text x="748" y="196" text-anchor="middle" class="small">Tool JSON</text>
+
+  <path class="arrow" d="M595 242 V300 H325 V360"/>
+  <text x="372" y="288" class="small">Call MCP client</text>
+
+  <path class="arrow" d="M405 430 H510"/>
+  <text x="458" y="414" text-anchor="middle" class="small">MCP request</text>
+
+  <path class="arrow" d="M680 430 H760"/>
+  <text x="720" y="414" text-anchor="middle" class="small">API call</text>
+
+  <path class="arrow" d="M940 430 H995"/>
+  <text x="968" y="414" text-anchor="middle" class="small">Fetch</text>
+
+  <path class="arrow" d="M995 470 H940"/>
+  <path class="arrow" d="M760 470 H680"/>
+  <path class="arrow" d="M510 470 H405"/>
+  <text x="720" y="490" text-anchor="middle" class="small">JSON result</text>
+
+  <path class="arrow" d="M325 500 V623 H470"/>
+  <path class="arrow" d="M590 585 V550 H900 V242"/>
+  <path class="arrow" d="M470 623 H172 V212"/>
+  <text x="236" y="606" class="small">Return final answer</text>
+
+  <rect x="40" y="610" width="320" height="78" rx="10" fill="#fffbeb" stroke="#f59e0b"/>
+  <text x="200" y="636" text-anchor="middle" class="title">Example MCP Tools</text>
+  <text x="65" y="664" class="body">searchRepositories</text>
+  <text x="195" y="664" class="body">getRepositoryDetails</text>
+  <text x="65" y="684" class="body">getRepositoryReadme</text>
+  <text x="195" y="684" class="body">getOpenIssues</text>
+
+  <rect x="760" y="585" width="380" height="78" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="950" y="614" text-anchor="middle" class="title">Step Summary</text>
+  <text x="785" y="642" class="small">1. User asks  2. LLM chooses tool  3. MCP executes</text>
+  <text x="785" y="662" class="small">4. GitHub returns data  5. LLM formats  6. React displays</text>
+</svg>
