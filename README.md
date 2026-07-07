@@ -1,3 +1,5 @@
+[![MseeP.ai Security Assessment Badge](https://mseep.net/pr/shikha-9125-github-research-assistant-mcp-badge.png)](https://mseep.ai/app/shikha-9125-github-research-assistant-mcp)
+
 # GitHub Research Assistant MCP
 
 A full-stack MCP learning project where Gemini chooses GitHub-related MCP tools, the MCP server calls the GitHub REST API, and React displays the final answer.
